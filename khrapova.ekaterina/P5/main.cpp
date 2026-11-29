@@ -15,57 +15,61 @@ namespace khrapova
   const int good = 0;
   const int input_error = 1;
   const int invalid_argument_error = 2;
+  const double ellipse_x = 5.0;
+  const double ellipse_y = 5.0;
+  const double ellipse_rx = 3.0;
+  const double ellipse_ry = 1.5;
 
   void printInfo(Shape** shapes, const char* const* names, size_t count)
   {
-    double totalArea = zero;
-    double minX = std::numeric_limits< double >::max();
-    double maxX = std::numeric_limits< double >::lowest();
-    double minY = minX;
-    double maxY = maxX;
+    double total_area = zero;
+    double min_x = std::numeric_limits< double >::max();
+    double max_x = std::numeric_limits< double >::lowest();
+    double min_y = min_x;
+    double max_y = max_x;
 
     for (size_t i = 0; i < count; ++i)
     {
-      double area = shapes[i]->getArea();
-      rectangle_t frame = shapes[i]->getFrameRect();
+      const double area = shapes[i]->getArea();
+      const rectangle_t frame = shapes[i]->getFrameRect();
 
       std::cout << names[i] << ":\n";
       std::cout << "  Area: " << area << "\n";
       std::cout << "  Frame Rect: pos(" << frame.pos.x << ", " << frame.pos.y;
       std::cout << "), width: " << frame.width << ", height: " << frame.height << "\n";
 
-      totalArea += area;
+      total_area += area;
 
-      double left = frame.pos.x - frame.width / half_divisor;
-      double right = frame.pos.x + frame.width / half_divisor;
-      double bottom = frame.pos.y - frame.height / half_divisor;
-      double top = frame.pos.y + frame.height / half_divisor;
+      const double left = frame.pos.x - frame.width / half_divisor;
+      const double right = frame.pos.x + frame.width / half_divisor;
+      const double bottom = frame.pos.y - frame.height / half_divisor;
+      const double top = frame.pos.y + frame.height / half_divisor;
 
-      if (left < minX)
+      if (left < min_x)
       {
-        minX = left;
+        min_x = left;
       }
-      if (right > maxX)
+      if (right > max_x)
       {
-        maxX = right;
+        max_x = right;
       }
-      if (bottom < minY)
+      if (bottom < min_y)
       {
-        minY = bottom;
+        min_y = bottom;
       }
-      if (top > maxY)
+      if (top > max_y)
       {
-        maxY = top;
+        max_y = top;
       }
     }
 
     std::cout << "-----------------------\n";
-    std::cout << "Total Area: " << totalArea << "\n";
+    std::cout << "Total Area: " << total_area << "\n";
     if (count > 0)
     {
-      std::cout << "Overall Frame Rect: pos(" << (minX + maxX) / half_divisor << ", ";
-      std::cout << (minY + maxY) / half_divisor << "), width: " << (maxX - minX);
-      std::cout << ", height: " << (maxY - minY) << "\n";
+      std::cout << "Overall Frame Rect: pos(" << (min_x + max_x) / half_divisor << ", ";
+      std::cout << (min_y + max_y) / half_divisor << "), width: " << (max_x - min_x);
+      std::cout << ", height: " << (max_y - min_y) << "\n";
     }
     std::cout << "\n";
   }
@@ -78,7 +82,7 @@ namespace khrapova
     }
     for (size_t i = 0; i < count; ++i)
     {
-      point_t c = shapes[i]->getFrameRect().pos;
+      const point_t c = shapes[i]->getFrameRect().pos;
       shapes[i]->move(p);
       shapes[i]->move((c.x - p.x) * k, (c.y - p.y) * k);
       shapes[i]->scale(k);
@@ -106,7 +110,7 @@ int main()
   try
   {
     shapes[0] = new Rectangle({0, 0}, 4, 2);
-    shapes[1] = new Ellipse({5, 5}, 3, 1.5);
+    shapes[1] = new Ellipse({ellipse_x, ellipse_y}, ellipse_rx, ellipse_ry);
     shapes[2] = new Xquare({-2, 4}, 2);
   }
   catch (const std::exception& e)

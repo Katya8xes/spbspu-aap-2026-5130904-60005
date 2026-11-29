@@ -14,19 +14,19 @@ khrapova::Xquare::Xquare(const point_t& center, double half_diag):
 
 double khrapova::Xquare::getArea() const
 {
-  double diag = half_diag_ * diameter_multiplier;
+  const double diag = half_diag_ * diameter_multiplier;
   return diag * diag / half_divisor;
 }
 
 khrapova::rectangle_t khrapova::Xquare::getFrameRect() const
 {
-  double diag = half_diag_ * diameter_multiplier;
+  const double diag = half_diag_ * diameter_multiplier;
   return {center_, diag, diag};
 }
 
-void khrapova::Xquare::move(const point_t& newPos)
+void khrapova::Xquare::move(const point_t& new_pos)
 {
-  center_ = newPos;
+  center_ = new_pos;
 }
 
 void khrapova::Xquare::move(double dx, double dy)

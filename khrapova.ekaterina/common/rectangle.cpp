@@ -21,9 +21,9 @@ khrapova::rectangle_t khrapova::Rectangle::getFrameRect() const
   return rect_;
 }
 
-void khrapova::Rectangle::move(const point_t& newPos)
+void khrapova::Rectangle::move(const point_t& new_pos)
 {
-  rect_.pos = newPos;
+  rect_.pos = new_pos;
 }
 
 void khrapova::Rectangle::move(double dx, double dy)

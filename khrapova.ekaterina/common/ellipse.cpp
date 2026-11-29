@@ -23,9 +23,9 @@ khrapova::rectangle_t khrapova::Ellipse::getFrameRect() const
   return {center_, rx_ * diameter_multiplier, ry_ * diameter_multiplier};
 }
 
-void khrapova::Ellipse::move(const point_t& newPos)
+void khrapova::Ellipse::move(const point_t& new_pos)
 {
-  center_ = newPos;
+  center_ = new_pos;
 }
 
 void khrapova::Ellipse::move(double dx, double dy)
