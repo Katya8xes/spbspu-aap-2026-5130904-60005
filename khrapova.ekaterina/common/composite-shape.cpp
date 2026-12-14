@@ -15,8 +15,7 @@ khrapova::CompositeShape::CompositeShape():
   shapes_(nullptr),
   size_(0),
   capacity_(0)
-{
-}
+{}
 
 khrapova::CompositeShape::CompositeShape(const CompositeShape& other):
   shapes_(other.size_ == 0 ? nullptr : new Shape*[other.size_]),
