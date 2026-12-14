@@ -19,7 +19,6 @@ namespace khrapova
 
   void printInfo(Shape** shapes, const char* const* names, size_t count)
   {
-
     for (size_t i = 0; i < count; ++i)
     {
       printShapeInfo(names[i], *shapes[i]);
@@ -35,7 +34,7 @@ namespace khrapova
     }
     for (size_t i = 0; i < count; ++i)
     {
-      scaleAbout(*shapes[i], p, k);;
+      scaleAbout(*shapes[i], p, k);
     }
   }
 
