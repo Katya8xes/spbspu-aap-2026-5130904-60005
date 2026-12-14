@@ -43,3 +43,8 @@ void khrapova::Ellipse::scale(double coefficient)
   rx_ *= coefficient;
   ry_ *= coefficient;
 }
+
+khrapova::Shape* khrapova::Ellipse::clone() const
+{
+  return new Ellipse(*this);
+}

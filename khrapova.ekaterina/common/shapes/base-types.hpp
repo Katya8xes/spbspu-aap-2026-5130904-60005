@@ -3,11 +3,12 @@
 
 namespace khrapova
 {
-  const double pi = 3.14159265358979323846;
-  const double min_length_v = 0.0;
-  const double min_scale_multiplier_v = 0.0;
-  const double diameter_multiplier = 2.0;
-  const double half_divisor = 2.0;
+  constexpr double pi = 3.14159265358979323846;
+  constexpr double zero = 0.0;
+  constexpr double min_length_v = 0.0;
+  constexpr double min_scale_multiplier_v = 0.0;
+  constexpr double diameter_multiplier = 2.0;
+  constexpr double half_divisor = 2.0;
 
   struct point_t
   {

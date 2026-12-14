@@ -43,3 +43,8 @@ void khrapova::Xquare::scale(double coefficient)
   }
   half_diag_ *= coefficient;
 }
+
+khrapova::Shape* khrapova::Xquare::clone() const
+{
+  return new Xquare(*this);
+}

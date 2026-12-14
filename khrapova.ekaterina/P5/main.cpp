@@ -1,20 +1,17 @@
 #include <cstddef>
 #include <iostream>
-#include <limits>
 #include <stdexcept>
 
+#include "../common/exit-codes.hpp"
 #include "../common/shapes/base-types.hpp"
 #include "../common/shapes/shape.hpp"
 #include "../common/shapes/rectangle.hpp"
 #include "../common/shapes/ellipse.hpp"
 #include "../common/shapes/xquare.hpp"
+#include "../common/shapes/shape-utils.hpp"
 
 namespace khrapova
 {
-  const double zero = 0.0;
-  const int good = 0;
-  const int input_error = 1;
-  const int invalid_argument_error = 2;
   const double ellipse_x = 5.0;
   const double ellipse_y = 5.0;
   const double ellipse_rx = 3.0;
@@ -22,56 +19,11 @@ namespace khrapova
 
   void printInfo(Shape** shapes, const char* const* names, size_t count)
   {
-    double total_area = zero;
-    double min_x = std::numeric_limits< double >::max();
-    double max_x = std::numeric_limits< double >::lowest();
-    double min_y = min_x;
-    double max_y = max_x;
-
     for (size_t i = 0; i < count; ++i)
     {
-      const double area = shapes[i]->getArea();
-      const rectangle_t frame = shapes[i]->getFrameRect();
-
-      std::cout << names[i] << ":\n";
-      std::cout << "  Area: " << area << "\n";
-      std::cout << "  Frame Rect: pos(" << frame.pos.x << ", " << frame.pos.y;
-      std::cout << "), width: " << frame.width << ", height: " << frame.height << "\n";
-
-      total_area += area;
-
-      const double left = frame.pos.x - frame.width / half_divisor;
-      const double right = frame.pos.x + frame.width / half_divisor;
-      const double bottom = frame.pos.y - frame.height / half_divisor;
-      const double top = frame.pos.y + frame.height / half_divisor;
-
-      if (left < min_x)
-      {
-        min_x = left;
-      }
-      if (right > max_x)
-      {
-        max_x = right;
-      }
-      if (bottom < min_y)
-      {
-        min_y = bottom;
-      }
-      if (top > max_y)
-      {
-        max_y = top;
-      }
+      printShapeInfo(names[i], *shapes[i]);
     }
-
-    std::cout << "-----------------------\n";
-    std::cout << "Total Area: " << total_area << "\n";
-    if (count > 0)
-    {
-      std::cout << "Overall Frame Rect: pos(" << (min_x + max_x) / half_divisor << ", ";
-      std::cout << (min_y + max_y) / half_divisor << "), width: " << (max_x - min_x);
-      std::cout << ", height: " << (max_y - min_y) << "\n";
-    }
-    std::cout << "\n";
+    printSummary(getTotalArea(shapes, count), getBoundingFrame(shapes, count));
   }
 
   void scaleAll(Shape** shapes, size_t count, const point_t& p, double k)
@@ -82,10 +34,7 @@ namespace khrapova
     }
     for (size_t i = 0; i < count; ++i)
     {
-      const point_t c = shapes[i]->getFrameRect().pos;
-      shapes[i]->move(p);
-      shapes[i]->move((c.x - p.x) * k, (c.y - p.y) * k);
-      shapes[i]->scale(k);
+      scaleAbout(*shapes[i], p, k);
     }
   }
 

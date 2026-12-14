@@ -41,3 +41,8 @@ void khrapova::Rectangle::scale(double coefficient)
   rect_.width *= coefficient;
   rect_.height *= coefficient;
 }
+
+khrapova::Shape* khrapova::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
